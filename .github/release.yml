@@ -1,0 +1,62 @@
+name: Signed Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Re-fetch the full annotated tag
+        run: git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+
+      - name: Verify the tag signature with the trusted developer key
+        env:
+          TRUSTED_KEYS: ${{ vars.TRUSTED_DEVELOPER_KEYS }}
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s\n' "$TRUSTED_KEYS" | gpg --batch --import
+          git verify-tag "$GITHUB_REF_NAME"
+
+      - name: Build the release artifact
+        run: |
+          mkdir dist
+          g++ -O2 -o dist/hello hello.cpp
+          ./dist/hello
+
+      - name: Compute SHA256SUMS
+        working-directory: dist
+        run: |
+          sha256sum hello > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Sign SHA256SUMS with the release key
+        working-directory: dist
+        env:
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.RELEASE_SIGNING_PASSPHRASE }}
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          printf '%s\n' "$SIGNING_KEY" | gpg --batch --import
+          printf '%s' "$SIGNING_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --armor --detach-sign --output SHA256SUMS.asc SHA256SUMS
+          gpg --batch --verify SHA256SUMS.asc SHA256SUMS
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/hello dist/SHA256SUMS dist/SHA256SUMS.asc \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Verify with: gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS"
