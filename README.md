@@ -10,7 +10,7 @@ and unmodified.
 | Name | Contributions |
 | --- | --- |
 | Brandon Li | Repository and workflow setup, GPG key setup, GitHub secrets, testing |
-| [Name] | [Contribution] |
+| Alex Alvarez Trujillo | GPG key setup, GitHub secrets, testing |
 | [Name] | [Contribution] |
 
 ## Repository contents
