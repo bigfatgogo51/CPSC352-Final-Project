@@ -21,6 +21,7 @@ and unmodified.
 | `.github/workflows/release.yml` | Release workflow: verify tag, build, checksum, sign, publish |
 | `keys/release-signing-key.asc` | Release public key, used by users to verify releases |
 | `keys/brandon.asc` | Developer public key (record; the trusted copy is the `TRUSTED_DEVELOPER_KEYS` variable) |
+| `keys/alex.asc` | Developer public key (record; the trusted copy is the `TRUSTED_DEVELOPER_KEYS` variable) |
 | `RELEASING.md` | Instructions for developers creating new releases |
 
 ## How it works
