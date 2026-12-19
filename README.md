@@ -11,7 +11,7 @@ and unmodified.
 | --- | --- |
 | Brandon Li | Repository and workflow setup, GPG key setup, GitHub secrets, testing |
 | Alex Alvarez Trujillo | GPG key setup, GitHub secrets, testing |
-| [Name] | [Contribution] |
+| Michael Paredes | GPG key setup, GitHub secrets, testing |
 
 ## Repository contents
 
@@ -22,6 +22,7 @@ and unmodified.
 | `keys/release-signing-key.asc` | Release public key, used by users to verify releases |
 | `keys/brandon.asc` | Developer public key (record; the trusted copy is the `TRUSTED_DEVELOPER_KEYS` variable) |
 | `keys/alex.asc` | Developer public key (record; the trusted copy is the `TRUSTED_DEVELOPER_KEYS` variable) |
+| `keys/michael.asc` | Developer public key (record; the trusted copy is the `TRUSTED_DEVELOPER_KEYS` variable) |
 | `RELEASING.md` | Instructions for developers creating new releases |
 
 ## How it works
